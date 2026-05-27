@@ -15,8 +15,12 @@ then breaking changes may occur in any release.
   Bundler, GHA CI matrix over Ruby 3.2 / 3.3 / 3.4 with SHA-pinned
   third-party actions, Dependabot config for bundler and github-actions,
   MIT license, three-section README.
-- `Csvj.parse` and `Csvj.stringify` are placeholders raising
-  `Csvj::ParseError` / `Csvj::WriteError` with "not yet implemented"
-  messages so consumers can pin against the public surface
-  (`Csvj::Table`, `Csvj::ParseError`, `Csvj::WriteError`, `Csvj.parse`,
-  `Csvj.stringify`) before the reader/writer lands (PLAN §7d.2).
+- `Csvj.parse` reader and `Csvj.stringify` writer with strict §1
+  enforcement: empty input rejected, trailing newline required, ragged
+  rows rejected, duplicate header names rejected, values restricted to
+  `String | Integer | Float | true | false | nil` (with non-finite
+  Floats rejected on both parse and stringify; Ruby's stdlib JSON
+  rejects `NaN` / `Infinity` parse tokens by default). 51-case
+  Minitest suite ported from pycsvj plus local verification against
+  all 25 vectors of
+  [csvj-org/conformance@master](https://github.com/csvj-org/conformance).

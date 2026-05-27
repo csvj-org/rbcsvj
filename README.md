@@ -65,11 +65,15 @@ a JSON literal.
 
 ## Status
 
-`Csvj.parse` and `Csvj.stringify` are placeholders raising
-`Csvj::ParseError` / `Csvj::WriteError` with "not yet implemented"
-messages so consumers can pin against the public surface (`Csvj::Table`,
-`Csvj::ParseError`, `Csvj::WriteError`, `Csvj.parse`, `Csvj.stringify`)
-before the reader/writer lands (PLAN §7d.2).
+`Csvj.parse` and `Csvj.stringify` are implemented to strict §1: empty
+input, missing trailing newline, ragged rows, and duplicate header
+names are rejected; values are restricted to `String`, `Integer`,
+`Float`, `true`, `false`, or `nil`; `Float::NAN` and `Float::INFINITY`
+are rejected on both read and write. The public surface is
+`Csvj::Table`, `Csvj::ParseError`, `Csvj::WriteError`, `Csvj.parse`,
+`Csvj.stringify`. All 25 vectors of
+[csvj-org/conformance@master](https://github.com/csvj-org/conformance)
+pass locally; CI wires the same suite in via a `conformance` job.
 
 ## Install
 
